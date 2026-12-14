@@ -7,3 +7,4 @@ reportlab>=4.2
 pytest>=8
 pytest-django>=4.9
 gunicorn
+whitenoise>=6.12,<7
