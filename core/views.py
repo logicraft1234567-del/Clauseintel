@@ -147,6 +147,8 @@ def register_view(request):
             if not form["name"]:
                 raise ValidationError("Please enter your name.")
             validate_email(email)
+            if len(email) > 150:  # auth_user.username is varchar(150) on PostgreSQL (SQLite never enforced it)
+                raise ValidationError("That email address is too long.")
             if User.objects.filter(username=email).exists():
                 raise ValidationError("An account with this email already exists.")
             validate_password(pw)
@@ -182,9 +184,9 @@ def dashboard(request):
 def contracts(request):
     q, st = request.GET.get("q", "").strip(), request.GET.get("st", "")
     where, a = "d.workspace_id=?", [request.ws.id]
-    if q: where += " AND (d.name LIKE ? OR d.title LIKE ?)"; a += [f"%{q}%"] * 2
+    if q: where += f" AND (d.name {db.like()} ? OR d.title {db.like()} ?)"; a += [f"%{q}%"] * 2
     if st: where += " AND d.status=?"; a.append(st)
-    rows = db.q(f"SELECT d.*, (SELECT COUNT(*) FROM findings f WHERE f.document_id=d.id AND f.severity IN ('critical','high') AND f.origin='rule') high_risks FROM documents d WHERE {where} ORDER BY d.id DESC", a)
+    rows = db.q(f"SELECT d.*, (SELECT COUNT(*) FROM findings f WHERE f.document_id=d.id AND f.severity IN ('critical','high') AND f.origin='rule') AS high_risks FROM documents d WHERE {where} ORDER BY d.id DESC", a)
     page = Paginator([services.doc_public(r) for r in rows], 15).get_page(request.GET.get("page"))
     return render(request, "app/contracts.html", {"statuses": [("", "All statuses"), ("completed", "Completed"), ("processing", "Processing"), ("pending", "Pending"), ("failed", "Failed")], "page": page, "q": q, "st": st, "busy": any(r["status"] in ("pending", "processing") for r in rows)})
 
@@ -316,7 +318,7 @@ def risks_page(request):
     f = {k: request.GET.get(k, "") for k in ("severity", "category", "document")}
     rows = services.risks(request.ws.id, f["severity"], f["category"], int(f["document"]) if f["document"].isdigit() else None, request.GET.get("old") == "1")
     cats = sorted({r["category"] for r in services.risks(request.ws.id)})
-    docs = db.q("SELECT id, COALESCE(title,name) name FROM documents WHERE workspace_id=? AND status='completed' ORDER BY name", (request.ws.id,))
+    docs = db.q("SELECT id, COALESCE(title,name) AS name FROM documents WHERE workspace_id=? AND status='completed' ORDER BY name", (request.ws.id,))
     return render(request, "app/risks.html", {"sevs": ["critical", "high", "medium", "low", "info"], "rows": [r for r in rows], "f": f, "cats": cats, "docs": docs, "old": request.GET.get("old") == "1"})
 
 
@@ -518,7 +520,7 @@ def workspace_delete(request):
 
 @guard()
 def settings_page(request):
-    u = db.one("SELECT COUNT(*) calls, COALESCE(SUM(prompt_tokens),0) p, COALESCE(SUM(completion_tokens),0) c, COALESCE(AVG(latency_ms),0) ms FROM llm_usage WHERE workspace_id=?", (request.ws.id,))
+    u = db.one("SELECT COUNT(*) AS calls, COALESCE(SUM(prompt_tokens),0) AS p, COALESCE(SUM(completion_tokens),0) AS c, COALESCE(AVG(latency_ms),0) AS ms FROM llm_usage WHERE workspace_id=?", (request.ws.id,))
     storage = sum(d["size"] or 0 for d in db.q("SELECT size FROM documents WHERE workspace_id=?", (request.ws.id,)))
     prefs = request.session.get("prefs", {"deadline_alerts": True, "high_risk_alerts": True})
     return render(request, "app/settings.html", {"graph": gs.status(), "llm": llm.info() | {"key_configured": llm.enabled}, "usage": u, "storage_mb": round(storage / 1024 / 1024, 2), "prefs": prefs})

@@ -1,4 +1,5 @@
 Django>=5.1,<6
+psycopg[binary]>=3.3
 selfgraph[llm] @ git+https://github.com/hydra-db/selfgraph.git
 pymupdf>=1.24
 python-docx>=1.1
@@ -7,3 +8,4 @@ reportlab>=4.2
 pytest>=8
 pytest-django>=4.9
 gunicorn
+whitenoise>=6.12,<7

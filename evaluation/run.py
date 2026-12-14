@@ -57,6 +57,7 @@ def setup_workspace() -> int:
     """Fresh temporary Django database + graph store, then load the synthetic demo corpus through the real processing pipeline."""
     tmp = tempfile.mkdtemp(prefix="ci_eval_")
     os.environ["DATA_DIR"] = tmp
+    os.environ["DATABASE_URL"] = ""  # always a throwaway SQLite file: an eval run must never write into the real (PostgreSQL) application database
     os.environ.setdefault("DJANGO_SETTINGS_MODULE", "config.settings")
     sys.path.insert(0, str(HERE.parent))
     import django

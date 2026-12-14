@@ -13,7 +13,7 @@ engine/ (framework-independent Python)
    qa.py        graph traversal + hybrid text retrieval + answer assembly
    rag.py       System A baseline (TF-IDF vector retrieval)
    llm.py       provider-independent OpenAI-compatible adapter (Groq by default)
-SQLite (Django ORM)   users, workspaces, members, documents, pages, findings, obligations, conflicts, chats, usage
+PostgreSQL in production / SQLite in dev+tests (Django ORM; engine/db.py runs the same SQL on both)   users, workspaces, members, documents, pages, findings, obligations, conflicts, chats, usage
 HydraDB via SelfGraph one namespace per workspace → entities + relations with provenance
 ```
 

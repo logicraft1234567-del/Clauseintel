@@ -1,3 +1,3 @@
 # Environment variables (see `.env.example`)
-`LLM_PROVIDER, LLM_BASE_URL, LLM_API_KEY, LLM_MODEL, LLM_TIMEOUT_SECONDS` · `SELFGRAPH_STORE (hydradb|sqlite), SELFGRAPH_URI, SELFGRAPH_AUTH (blank → .hydradb/auth-token), ALLOW_DEV_FALLBACK` ·
-`GRAPH_TEXT_EXTRACTION=off` (rules only) · `SELFGRAPH_RETRIEVE=on` · `MAX_UPLOAD_MB` · `DATA_DIR` · `DJANGO_DEBUG, ALLOWED_HOSTS, CSRF_TRUSTED_ORIGINS` · `EVAL_CONTEXT_CHARS, EVAL_TOP_K, NLI_DOCS, CONTRACTNLI_DIR`.
+`DATABASE_URL` (blank → local SQLite `data/app.sqlite`; `postgresql://user:pass@host:5432/db[?sslmode=require]` → PostgreSQL) · `TEST_DATABASE_URL` (run the tests on PostgreSQL) · `LLM_PROVIDER, LLM_BASE_URL, LLM_API_KEY, LLM_MODEL, LLM_TIMEOUT_SECONDS` · `SELFGRAPH_STORE (hydradb|sqlite), SELFGRAPH_URI, SELFGRAPH_AUTH (blank → .hydradb/auth-token), ALLOW_DEV_FALLBACK` ·
+`GRAPH_TEXT_EXTRACTION=off` (rules only) · `SELFGRAPH_RETRIEVE=on` · `MAX_UPLOAD_MB` · `DATA_DIR` · `DJANGO_DEBUG (defaults to false when RENDER is set), APP_SECRET, ALLOWED_HOSTS, CSRF_TRUSTED_ORIGINS` (Render's `RENDER_EXTERNAL_HOSTNAME` is added to both automatically) · `EVAL_CONTEXT_CHARS, EVAL_TOP_K, NLI_DOCS, CONTRACTNLI_DIR`.
