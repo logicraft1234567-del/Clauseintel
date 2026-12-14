@@ -1,0 +1,13 @@
+{% extends "app/base.html" %}{% load static %}{% block title %}Assistant{% endblock %}
+{% block content %}
+{% include "app/_head.html" with eyebrow="Intelligence" title="Evidence-based assistant" sub="Answers are built from graph paths and quoted passages. If the contracts don't say, the assistant says so." %}
+<div class="grid gap-4 lg:grid-cols-[260px_1fr]">
+  <aside class="glass p-4 lg:max-h-[72vh] lg:overflow-auto"><button id="new" class="btn-gold btn-sm w-full">New conversation</button><ul class="mt-4 space-y-1" id="convos">{% for c in convos %}<li><button class="w-full truncate rounded-lg px-3 py-2 text-left text-sm text-mute hover:bg-white/5 hover:text-pale" data-c="{{ c.id }}">{{ c.title }}</button></li>{% empty %}<li class="px-2 text-xs text-mute">No conversations yet.</li>{% endfor %}</ul></aside>
+  <section class="glass flex min-h-[60vh] flex-col lg:h-[72vh]"><div id="thread" class="flex-1 space-y-5 overflow-y-auto p-4 sm:p-6" aria-live="polite">
+    <div id="intro"><p class="text-sm text-mute">Try a question that spans several contracts:</p><div class="mt-4 grid gap-2 sm:grid-cols-2">{% for s in suggest %}<button class="rounded-xl border border-white/10 bg-white/[.03] p-3 text-left text-sm text-pale/90 transition hover:border-gold/50 hover:bg-gold/5" data-q="{{ s }}">{{ s }}</button>{% endfor %}</div></div></div>
+    <form id="ask" class="border-t border-white/10 p-3 sm:p-4"><div class="flex flex-col gap-3 sm:flex-row"><label class="sr-only" for="q">Question</label><input id="q" class="field flex-1" placeholder="Ask about suppliers, penalties, renewals, conflicts…" maxlength="1000" autocomplete="off" required>
+      <div class="flex gap-3"><label class="sr-only" for="asof">As of date</label><input id="asof" type="date" class="field w-[170px]" title="Ask what was true on this date"><button class="btn-gold" id="send">Ask</button></div></div></form></section>
+</div>
+<p class="mt-4 text-xs text-mute">CLAUSEINTEL assists professional review and does not provide legal advice. Quotes are verbatim; relationship paths are graph-derived; any written synthesis is LLM-generated and must be checked against the quotes.</p>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/assistant.js' %}"></script>{% endblock %}

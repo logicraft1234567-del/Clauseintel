@@ -1,0 +1,15 @@
+{% extends "app/base.html" %}{% load static %}{% block title %}Intelligence graph{% endblock %}
+{% block content %}
+{% include "app/_head.html" with eyebrow="Intelligence" title="Intelligence graph" sub="Real entities and relationships stored in the graph. Select a node or an edge to see its provenance." %}
+<div class="mb-4 flex flex-col gap-3 lg:flex-row lg:items-end"><div class="lg:w-72"><label class="lab" for="gq">Search</label><input id="gq" class="field" placeholder="Find an entity" autocomplete="off"></div>
+  <div class="lg:w-56"><label class="lab" for="asof">View as of date (time travel)</label><input id="asof" type="date" class="field"></div>
+  <div class="flex flex-1 flex-wrap items-center gap-2" id="types" aria-label="Filter by entity type"></div><button id="reset" class="btn-line btn-sm">Reset view</button></div>
+<div class="grid gap-4 lg:grid-cols-[1fr_340px]">
+  <div class="glass relative h-[62vh] min-h-[420px] overflow-hidden lg:h-[68vh]" id="gwrap"><div id="gempty" class="absolute inset-0 hidden place-items-center p-8 text-center"><div><h2 class="text-2xl text-pale">Your graph is empty</h2><p class="mx-auto mt-2 max-w-sm text-sm text-mute">Upload a contract, or load the demo contracts from the dashboard. Entities and relationships will appear here once processing completes.</p><a href="/app/upload/" class="btn-gold mt-5">Upload contracts</a></div></div><svg id="gsvg" class="h-full w-full touch-none select-none" role="img" aria-label="Contract intelligence graph"></svg>
+    <div class="absolute bottom-3 right-3 flex flex-col gap-1.5"><button class="grid h-10 w-10 place-items-center rounded-full border border-white/15 bg-black/60 backdrop-blur" id="zin" aria-label="Zoom in">+</button><button class="grid h-10 w-10 place-items-center rounded-full border border-white/15 bg-black/60 backdrop-blur" id="zout" aria-label="Zoom out">−</button></div>
+    <p id="gstat" class="absolute bottom-3 left-4 text-[11px] text-mute"></p></div>
+  <aside class="glass max-h-[68vh] overflow-auto p-5" id="detail" aria-live="polite"><p class="text-sm text-mute">Select a node or relationship. Dashed red edges are <b class="text-pale">inferred</b> potential conflicts, not extracted facts.</p>
+    <div class="mt-5 space-y-1.5 text-xs" id="legend"></div></aside>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/graph.js' %}"></script>{% endblock %}

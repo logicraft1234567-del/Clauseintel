@@ -1,0 +1,15 @@
+{% extends "app/base.html" %}{% block title %}Upload{% endblock %}
+{% block content %}
+{% include "app/_head.html" with eyebrow="Ingest" title="Upload contracts" sub="PDF, DOCX or TXT up to the size limit. Processing runs in the background and reports each real stage." %}
+{% if not can_write %}<div class="glass p-8 text-center text-mute">Your role in this workspace is read-only. Ask an admin for the member role to upload.</div>{% else %}
+<div class="grid gap-5 lg:grid-cols-[1.4fr_1fr]">
+  <section class="panel"><div id="drop" tabindex="0" role="button" aria-label="Choose files to upload" class="grid min-h-[240px] cursor-pointer place-items-center rounded-xl border border-dashed border-gold/40 bg-black/20 p-8 text-center transition hover:border-glow hover:bg-gold/5">
+    <div><div class="mx-auto mb-4 grid h-14 w-14 place-items-center rounded-full border border-gold/40 text-glow"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="{{ icons.upload }}"/></svg></div>
+    <p class="text-lg text-pale">Drag &amp; drop contracts here</p><p class="mt-1 text-sm text-mute">or click to browse · {{ exts|join:", " }} · max {{ max_mb }} MB each</p></div><input id="file" type="file" multiple accept=".pdf,.docx,.txt" class="sr-only"></div>
+    <div id="queue" class="mt-5 space-y-3" aria-live="polite"></div>
+    <div class="mt-5 flex flex-wrap items-end gap-4"><div class="min-w-[220px] flex-1"><label class="lab" for="sup">This is a new version of…</label><select id="sup" class="field"><option value="">Not a new version</option>{% for d in docs %}<option value="{{ d.id }}">{{ d.title|default:d.name }} (v{{ d.version_no }})</option>{% endfor %}</select></div><button id="go" class="btn-gold" disabled>Upload &amp; process</button></div></section>
+  <section class="panel"><h2 class="text-xl text-pale">What happens next</h2><ol class="mt-4 space-y-3 text-sm text-mute"><li><b class="text-pale">1 · Extract</b> text and page boundaries.</li><li><b class="text-pale">2 · Analyse</b> clauses, risks, obligations, dates.</li><li><b class="text-pale">3 · Graph</b> facts written through SelfGraph to the graph store.</li><li><b class="text-pale">4 · Cross-check</b> conflicts across all your contracts.</li></ol>
+    {% if not docs %}<hr class="my-5 border-white/10"><p class="text-sm text-mute">No contracts yet? Load five synthetic demo contracts.</p><button id="demo-btn" class="btn-line mt-3">Load demo contracts</button>{% endif %}</section>
+</div>{% endif %}
+{% endblock %}
+{% block scripts %}{% load static %}<script>window.UPLOAD={max:{{ max_mb }},exts:{{ exts|safe }}};</script><script src="{% static 'js/upload.js' %}"></script>{% endblock %}

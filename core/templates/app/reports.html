@@ -1,0 +1,5 @@
+{% extends "app/base.html" %}{% block title %}Reports{% endblock %}
+{% block content %}
+{% include "app/_head.html" with eyebrow="Workspace" title="Reports" sub="Exports are generated from your current findings and include generation metadata and source references." %}
+<div class="grid gap-4 md:grid-cols-2 xl:grid-cols-3">{% for k,t,d in kinds %}<article class="panel flex flex-col"><h2 class="text-xl text-pale">{{ t }}</h2><p class="mt-2 flex-1 text-sm text-mute">{{ d }}</p><div class="mt-5 flex gap-2"><a class="btn-gold btn-sm" href="/app/reports/{{ k }}.pdf">PDF</a><a class="btn-line btn-sm" href="/app/reports/{{ k }}.csv">CSV</a></div></article>{% endfor %}</div>
+{% endblock %}

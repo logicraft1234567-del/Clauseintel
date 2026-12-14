@@ -1,0 +1,24 @@
+LOGISTICS SERVICES AGREEMENT
+SYNTHETIC DEMONSTRATION DOCUMENT - NOT A REAL CONTRACT
+
+This Logistics Services Agreement is made between Acme Corp ("Customer") and Bright Logistics GmbH ("Provider"), effective 1 February 2025.
+
+1. Services
+1.1 The Provider shall provide freight and warehousing services to the Customer.
+1.2 The Provider shall use reasonable efforts to deliver shipments promptly.
+
+2. Fees and Payment
+2.1 The Customer shall pay the Provider within 45 days of receipt of invoice.
+2.2 The fees shall be automatically adjusted each year in line with the consumer price index.
+
+3. Service Level Penalty
+3.1 Where a shipment is delayed by more than 48 hours the Provider shall pay a penalty of 3 percent of the shipment fee per day of delay.
+
+4. Term and Renewal
+4.1 This Agreement shall renew automatically for successive twelve-month periods unless the Customer gives ninety (90) days' written notice before 31 January 2027.
+
+5. Indemnity
+5.1 The Customer shall indemnify the Provider against any and all losses arising from the Customer's instructions.
+
+6. Governing Law
+6.1 This Agreement is governed by the laws of the State of New York.

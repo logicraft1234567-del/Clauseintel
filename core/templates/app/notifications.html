@@ -1,0 +1,6 @@
+{% extends "app/base.html" %}{% load ci %}{% block title %}Notifications{% endblock %}
+{% block content %}
+{% include "app/_head.html" with eyebrow="Workspace" title="Notifications" sub="Created when processing finds high-severity findings or upcoming and passed deadlines." %}
+{% if items %}<form method="post" action="/app/notifications/read/" class="mb-4">{% csrf_token %}<button class="btn-line btn-sm">Mark all as read</button></form>{% endif %}
+<div class="glass divide-y divide-white/10">{% for n in items %}<article class="flex gap-4 p-4 {% if n.read %}opacity-60{% endif %}"><span class="mt-2 h-2.5 w-2.5 shrink-0 rounded-full {% if n.level == 'danger' %}bg-bad{% elif n.level == 'warning' %}bg-warn{% else %}bg-glow{% endif %}"></span><div><p class="text-pale">{{ n.title }}</p><p class="mt-1 text-sm text-mute">{{ n.body }}</p><p class="mt-1 text-xs text-mute/70">{{ n.created_at|date:"j M Y, H:i" }} UTC</p></div></article>{% empty %}<div class="p-12 text-center text-mute">Nothing yet. Notifications appear after documents are processed.</div>{% endfor %}</div>
+{% endblock %}

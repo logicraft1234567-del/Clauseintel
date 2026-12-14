@@ -1,0 +1,15 @@
+{
+  "_about": "SECOND HELD-OUT internal suite (same 5 SYNTHETIC contracts). Written BEFORE the hybrid retrieval change was implemented or run; the first held-out set had been used to diagnose graph-only recall problems, so it is no longer clean. Small, synthetic, developer-authored: indicative only.",
+  "questions": [
+    {"id": "G01", "type": "unilateral_paraphrase", "q": "Which of Acme's suppliers can raise prices whenever they like?", "gold_docs": ["04_Northwind", "05_Northwind"], "gold_facts": ["unilaterally increase its prices", "amend its prices and charges"], "forbidden": []},
+    {"id": "G02", "type": "term", "q": "How long is Acme tied to Orion Parts Inc, and can it be extended?", "gold_docs": ["03_Acme_Orion"], "gold_facts": ["fixed term of two years ending on 31 May 2027"], "forbidden": []},
+    {"id": "G03", "type": "penalty", "q": "Are there penalties for late shipment by Bright?", "gold_docs": ["02_Acme"], "gold_facts": ["3 percent of the shipment fee per day of delay"], "forbidden": []},
+    {"id": "G04", "type": "temporal_current", "q": "What is Northwind's current payment term from Acme?", "gold_docs": ["05_Northwind"], "gold_facts": ["within 45 days of the invoice date"], "forbidden": ["within 30 days of the invoice date"]},
+    {"id": "G05", "type": "conflict_paraphrase", "q": "Do any two agreements pull Acme in opposite directions?", "gold_docs": ["05_Northwind", "03_Acme_Orion"], "gold_facts": ["exclusively from the Supplier", "electronic components and sensors"], "forbidden": []},
+    {"id": "G06", "type": "jurisdiction", "q": "Which agreements were written under English law?", "gold_docs": ["05_Northwind"], "gold_facts": ["England and Wales"], "forbidden": []},
+    {"id": "G07", "type": "reporting", "q": "Which contracts need a monthly report?", "gold_docs": ["04_Northwind"], "gold_facts": ["monthly delivery report"], "forbidden": []},
+    {"id": "G08", "type": "deadline_passed", "q": "Which renewal notice deadline has already passed?", "gold_docs": ["02_Acme"], "gold_facts": ["ninety (90) days' written notice before 31 January 2027"], "forbidden": []},
+    {"id": "G09", "type": "liability_stale", "q": "Does Northwind limit its liability to the fees paid?", "gold_docs": [], "gold_facts": [], "forbidden": ["shall not exceed the fees paid in the preceding twelve months"]},
+    {"id": "G10", "type": "unanswerable_known_entity", "q": "Who is the CFO of Acme Corp?", "gold_docs": [], "gold_facts": [], "forbidden": [], "expect_refusal": true}
+  ]
+}

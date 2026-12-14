@@ -1,0 +1,6 @@
+{% extends "app/base.html" %}{% block title %}Account{% endblock %}
+{% block content %}
+{% include "app/_head.html" with eyebrow="Account" title="Your profile" %}
+<form method="post" class="panel max-w-xl space-y-4">{% csrf_token %}<div><label class="lab" for="n">Name</label><input class="field" id="n" name="name" value="{{ user.first_name }}"></div><div><label class="lab">Email</label><input class="field opacity-60" value="{{ user.username }}" disabled></div>
+<hr class="border-white/10"><p class="text-sm text-mute">Change password (optional)</p><div><label class="lab" for="cp">Current password</label><input class="field" id="cp" name="current" type="password" autocomplete="current-password"></div><div><label class="lab" for="np">New password</label><input class="field" id="np" name="password" type="password" autocomplete="new-password" minlength="8"></div><button class="btn-gold">Save changes</button></form>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "public/base.html" %}{% block title %}{% if mode == "login" %}Sign in{% else %}Create account{% endif %} — CLAUSEINTEL{% endblock %}
+{% block content %}
+<section class="relative grid min-h-[100svh] place-items-center overflow-hidden px-5 pt-24 pb-12">
+  <div class="pointer-events-none absolute inset-0" style="background:radial-gradient(800px 500px at 50% 0%, rgba(220,184,101,.18), transparent 70%)"></div>
+  <div class="glass relative w-full max-w-md p-7 sm:p-9">
+    <p class="eyebrow">{% if mode == "login" %}Welcome back{% else %}Create your workspace{% endif %}</p>
+    <h1 class="mt-5 text-3xl font-bold text-pale">{% if mode == "login" %}Sign in to CLAUSEINTEL{% else %}Start with a private workspace{% endif %}</h1>
+    {% if error %}<p role="alert" class="mt-5 rounded-xl border border-bad/40 bg-bad/10 p-3 text-sm text-[#ffb4a3]">{{ error }}</p>{% endif %}
+    <form method="post" class="mt-6 space-y-4" novalidate>{% csrf_token %}
+      {% if mode == "register" %}<div><label class="lab" for="name">Full name</label><input class="field" id="name" name="name" autocomplete="name" required value="{{ form.name }}"></div>{% endif %}
+      <div><label class="lab" for="email">Email</label><input class="field" id="email" name="email" type="email" autocomplete="email" required value="{{ form.email }}"></div>
+      <div><label class="lab" for="password">Password</label><input class="field" id="password" name="password" type="password" autocomplete="{% if mode == "login" %}current-password{% else %}new-password{% endif %}" required minlength="8">{% if mode == "register" %}<p class="mt-1.5 text-xs text-mute">At least 8 characters, not a common password.</p>{% endif %}</div>
+      <button class="btn-gold w-full" type="submit">{% if mode == "login" %}Sign in{% else %}Create account{% endif %}</button>
+    </form>
+    <p class="mt-6 text-center text-sm text-mute">{% if mode == "login" %}New here? <a class="text-glow underline-offset-4 hover:underline" href="/register/">Create an account</a>{% else %}Already registered? <a class="text-glow underline-offset-4 hover:underline" href="/login/">Sign in</a>{% endif %}</p>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% load static %}<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#060504">
+<title>{% block title %}Workspace{% endblock %} — CLAUSEINTEL</title><link rel="icon" href="{% static 'img/favicon.png' %}"><link rel="stylesheet" href="{% static 'css/app.css' %}"><meta name="csrf" content="{{ csrf_token }}"></head>
+<body class="grain" style="background:radial-gradient(1100px 600px at 80% -10%, rgba(220,184,101,.10), transparent 60%), #060504">
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[200] focus:rounded-lg focus:bg-black focus:px-4 focus:py-2">Skip to content</a>
+<div class="sb-zone" id="sb-zone" aria-hidden="true"></div>
+<div class="sb-scrim" id="sb-scrim"></div>
+<aside class="sb" id="sb" aria-label="Sidebar">
+  <div class="flex h-[72px] shrink-0 items-center gap-3 px-4"><a href="/app/" class="flex items-center gap-3" aria-label="CLAUSEINTEL dashboard"><img src="{% static 'img/logo-mark.png' %}" alt="" class="blend-screen h-8 w-auto shrink-0"><span class="lbl font-display text-lg tracking-wide text-pale">CLAUSE<span class="text-glow">INTEL</span></span></a>
+    <button class="ml-auto grid h-11 w-11 place-items-center rounded-full border border-white/15 lg:hidden" id="sb-close" aria-label="Close menu"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+  <div class="hair mx-4"></div>
+  <nav aria-label="Primary" class="flex-1 overflow-y-auto overflow-x-hidden px-3 py-2">
+    {% for group, items in app_nav %}<div class="mb-3"><p class="lbl px-3 pb-1 pt-2 text-[10px] font-semibold uppercase tracking-[.22em] text-mute/80">{{ group }}</p>
+      {% for url, label, d, active in items %}<a href="{{ url }}" class="nav-link {% if active %}active{% endif %}" title="{{ label }}" aria-label="{{ label }}" {% if active %}aria-current="page"{% endif %}>
+        <svg class="h-[18px] w-[18px] shrink-0 {% if active %}text-glow{% endif %}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="{{ d }}"/></svg><span class="lbl">{{ label }}</span>
+        {% if label == "Notifications" and unread %}<span class="lbl ml-auto rounded-full bg-glow px-1.5 text-[10px] font-bold text-black">{{ unread }}</span>{% endif %}</a>{% endfor %}</div>{% endfor %}
+  </nav>
+  <div class="shrink-0 border-t border-white/10 p-3 safe-bottom">
+    <a href="/app/profile/" class="nav-link" aria-label="Account profile"><svg class="h-[18px] w-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="{{ icons.user }}"/></svg><span class="lbl truncate">{{ user.first_name|default:user.username }}<span class="block text-[11px] text-mute">{{ ws.name }} · {{ role }}</span></span></a>
+    <a href="/support/" class="nav-link" aria-label="Help and support"><svg class="h-[18px] w-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="{{ icons.help }}"/></svg><span class="lbl">Help &amp; support</span></a>
+    <a href="/logout/" class="nav-link" aria-label="Sign out"><svg class="h-[18px] w-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="{{ icons.out }}"/></svg><span class="lbl">Sign out</span></a>
+  </div>
+</aside>
+<div class="app-main min-h-dvh">
+  <div class="sticky top-0 z-40 flex h-14 items-center gap-3 border-b border-white/10 bg-[rgba(6,5,4,.82)] px-3 backdrop-blur-xl safe-top sm:px-6 lg:px-8">
+    <button id="sb-open" class="grid h-11 w-11 place-items-center rounded-xl border border-white/15 lg:hidden" aria-label="Open menu" aria-controls="sb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+    <form method="post" action="/app/workspace/switch/" class="min-w-0">{% csrf_token %}<input type="hidden" name="next" value="{{ request.path }}"><label class="sr-only" for="ws-sel">Workspace</label>
+      <select id="ws-sel" name="ws" onchange="this.form.submit()" class="max-w-[46vw] truncate rounded-full border border-white/15 bg-black/40 px-3 py-1.5 text-sm text-pale focus:border-gold focus:outline-none">{% for m in memberships %}<option value="{{ m.workspace.id }}" {% if m.workspace.id == ws.id %}selected{% endif %}>{{ m.workspace.name }}</option>{% endfor %}</select></form>
+    <div class="ml-auto flex items-center gap-3 text-xs text-mute"><span id="store-badge" class="hidden items-center gap-1.5 md:flex" title=""></span>
+      <a href="/app/notifications/" class="relative grid h-9 w-9 place-items-center rounded-full border border-white/15 hover:border-gold" aria-label="Notifications{% if unread %}, {{ unread }} unread{% endif %}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="{{ icons.bell }}"/></svg>{% if unread %}<span class="absolute -right-0.5 -top-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-glow px-1 text-[10px] font-bold text-black">{{ unread }}</span>{% endif %}</a></div>
+  </div>
+  <div id="fallback-banner" class="hidden border-b border-warn/30 bg-warn/10 px-4 py-2 text-xs text-[#ffd48a] lg:px-8" role="status"></div>
+  <main id="main" class="mx-auto w-full max-w-[1500px] px-4 py-6 sm:px-6 lg:px-8 lg:py-8 safe-bottom">{% block content %}{% endblock %}</main>
+</div>
+<div id="toasts" class="pointer-events-none fixed bottom-4 right-4 z-[90] flex w-[min(92vw,360px)] flex-col gap-2 safe-bottom" aria-live="polite"></div>
+{% if messages %}{{ messages_json|json_script:"flash" }}{% endif %}
+<script src="{% static 'js/app.js' %}"></script>{% block scripts %}{% endblock %}
+</body></html>

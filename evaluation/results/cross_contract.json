@@ -1,0 +1,434 @@
+{
+  "suite": "cross_contract_internal",
+  "official_benchmark": false,
+  "caveat": "Internal cross-contract + temporal suite over the 5 SYNTHETIC demo contracts in demo. Gold facts/documents were written BEFORE any system was run. This is NOT an official benchmark; the extractor was developed on the same documents, so results are optimistic and must not be read as general performance.",
+  "generated_at": "2026-12-14T21:38:01+00:00",
+  "config": {
+    "context_chars": 3000,
+    "top_k": 8,
+    "system_a": "TF-IDF sparse vectors over ~90-word chunks (no graph)",
+    "system_b": "SelfGraph facts in the graph store + typed multi-hop traversal",
+    "graph_store": {
+      "requested": "sqlite",
+      "active": "sqlite",
+      "fallback": false,
+      "reason": "SELFGRAPH_STORE=sqlite (development)",
+      "checked": 0.0,
+      "label": "SelfGraph embedded SQLite (development)"
+    },
+    "llm": "none (retrieval-only evaluation)",
+    "questions": 12
+  },
+  "summary": {
+    "A": {
+      "fact_recall": {
+        "mean": 0.8788,
+        "ci95": [
+          0.6667,
+          1.0
+        ],
+        "n": 11
+      },
+      "doc_recall": {
+        "mean": 0.9697,
+        "ci95": [
+          0.9091,
+          1.0
+        ],
+        "n": 11
+      },
+      "evidence_precision": {
+        "mean": 0.5875,
+        "ci95": [
+          0.45,
+          0.7333
+        ],
+        "n": 12
+      },
+      "stale_leak": {
+        "mean": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "n": 4
+      },
+      "refused_correctly": {
+        "mean": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "n": 1
+      },
+      "latency_s": {
+        "mean": 0.0001,
+        "ci95": [
+          0.0001,
+          0.0002
+        ],
+        "n": 12
+      },
+      "answer_correct": {
+        "mean": NaN,
+        "ci95": [
+          NaN,
+          NaN
+        ],
+        "n": 0
+      },
+      "tokens": {
+        "mean": NaN,
+        "ci95": [
+          NaN,
+          NaN
+        ],
+        "n": 0
+      }
+    },
+    "B": {
+      "fact_recall": {
+        "mean": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "n": 11
+      },
+      "doc_recall": {
+        "mean": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "n": 11
+      },
+      "evidence_precision": {
+        "mean": 0.8125,
+        "ci95": [
+          0.7167,
+          0.9083
+        ],
+        "n": 12
+      },
+      "stale_leak": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 4
+      },
+      "refused_correctly": {
+        "mean": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "n": 1
+      },
+      "latency_s": {
+        "mean": 0.0122,
+        "ci95": [
+          0.0114,
+          0.0134
+        ],
+        "n": 12
+      },
+      "answer_correct": {
+        "mean": NaN,
+        "ci95": [
+          NaN,
+          NaN
+        ],
+        "n": 0
+      },
+      "tokens": {
+        "mean": NaN,
+        "ci95": [
+          NaN,
+          NaN
+        ],
+        "n": 0
+      }
+    }
+  },
+  "per_question": [
+    {
+      "id": "X01",
+      "type": "entity_tracing",
+      "A": {
+        "fact_recall": 1.0,
+        "doc_recall": 1.0,
+        "evidence_precision": 1.0,
+        "stale_leak": null,
+        "refused_correctly": null,
+        "context_chars": 1166,
+        "latency_s": 0.0001068115234375
+      },
+      "B": {
+        "fact_recall": 1.0,
+        "doc_recall": 1.0,
+        "evidence_precision": 1.0,
+        "stale_leak": null,
+        "refused_correctly": null,
+        "context_chars": 712,
+        "latency_s": 0.013955354690551758,
+        "paths": 28
+      }
+    },
+    {
+      "id": "X02",
+      "type": "obligation_tracing",
+      "A": {
+        "fact_recall": 1.0,
+        "doc_recall": 1.0,
+        "evidence_precision": 0.6,
+        "stale_leak": 1.0,
+        "refused_correctly": null,
+        "context_chars": 2844,
+        "latency_s": 0.0001456737518310547
+      },
+      "B": {
+        "fact_recall": 1.0,
+        "doc_recall": 1.0,
+        "evidence_precision": 0.75,
+        "stale_leak": 0.0,
+        "refused_correctly": null,
+        "context_chars": 669,
+        "latency_s": 0.011996984481811523,
+        "paths": 6
+      }
+    },
+    {
+      "id": "X03",
+      "type": "penalty_tracing",
+      "A": {
+        "fact_recall": 0.0,
+        "doc_recall": 1.0,
+        "evidence_precision": 0.5,
+        "stale_leak": null,
+        "refused_correctly": null,
+        "context_chars": 1166,
+        "latency_s": 0.00012254714965820312
+      },
+      "B": {
+        "fact_recall": 1.0,
+        "doc_recall": 1.0,
+        "evidence_precision": 0.75,
+        "stale_leak": null,
+        "refused_correctly": null,
+        "context_chars": 1322,
+        "latency_s": 0.01312565803527832,
+        "paths": 2
+      }
+    },
+    {
+      "id": "X04",
+      "type": "deadline",
+      "A": {
+        "fact_recall": 0.6666666666666666,
+        "doc_recall": 0.6666666666666666,
+        "evidence_precision": 0.6,
+        "stale_leak": 1.0,
+        "refused_correctly": null,
+        "context_chars": 2652,
+        "latency_s": 0.00011277198791503906
+      },
+      "B": {
+        "fact_recall": 1.0,
+        "doc_recall": 1.0,
+        "evidence_precision": 0.8,
+        "stale_leak": 0.0,
+        "refused_correctly": null,
+        "context_chars": 778,
+        "latency_s": 0.012013435363769531,
+        "paths": 8
+      }
+    },
+    {
+      "id": "X05",
+      "type": "conflict",
+      "A": {
+        "fact_recall": 1.0,
+        "doc_recall": 1.0,
+        "evidence_precision": 0.4,
+        "stale_leak": null,
+        "refused_correctly": null,
+        "context_chars": 2839,
+        "latency_s": 0.00013589859008789062
+      },
+      "B": {
+        "fact_recall": 1.0,
+        "doc_recall": 1.0,
+        "evidence_precision": 1.0,
+        "stale_leak": null,
+        "refused_correctly": null,
+        "context_chars": 285,
+        "latency_s": 0.01125788688659668,
+        "paths": 1
+      }
+    },
+    {
+      "id": "X06",
+      "type": "temporal_current",
+      "A": {
+        "fact_recall": 1.0,
+        "doc_recall": 1.0,
+        "evidence_precision": 0.4,
+        "stale_leak": 1.0,
+        "refused_correctly": null,
+        "context_chars": 2817,
+        "latency_s": 0.0002224445343017578
+      },
+      "B": {
+        "fact_recall": 1.0,
+        "doc_recall": 1.0,
+        "evidence_precision": 0.6,
+        "stale_leak": 0.0,
+        "refused_correctly": null,
+        "context_chars": 389,
+        "latency_s": 0.011288642883300781,
+        "paths": 8
+      }
+    },
+    {
+      "id": "X07",
+      "type": "temporal_asof",
+      "A": {
+        "fact_recall": 1.0,
+        "doc_recall": 1.0,
+        "evidence_precision": 0.4,
+        "stale_leak": 1.0,
+        "refused_correctly": null,
+        "context_chars": 2817,
+        "latency_s": 0.00012230873107910156
+      },
+      "B": {
+        "fact_recall": 1.0,
+        "doc_recall": 1.0,
+        "evidence_precision": 1.0,
+        "stale_leak": 0.0,
+        "refused_correctly": null,
+        "context_chars": 233,
+        "latency_s": 0.011272668838500977,
+        "paths": 3
+      }
+    },
+    {
+      "id": "X08",
+      "type": "same_service",
+      "A": {
+        "fact_recall": 1.0,
+        "doc_recall": 1.0,
+        "evidence_precision": 1.0,
+        "stale_leak": null,
+        "refused_correctly": null,
+        "context_chars": 1166,
+        "latency_s": 0.00011444091796875
+      },
+      "B": {
+        "fact_recall": 1.0,
+        "doc_recall": 1.0,
+        "evidence_precision": 1.0,
+        "stale_leak": null,
+        "refused_correctly": null,
+        "context_chars": 1452,
+        "latency_s": 0.017410755157470703,
+        "paths": 2
+      }
+    },
+    {
+      "id": "X09",
+      "type": "unilateral_change",
+      "A": {
+        "fact_recall": 1.0,
+        "doc_recall": 1.0,
+        "evidence_precision": 0.5,
+        "stale_leak": null,
+        "refused_correctly": null,
+        "context_chars": 2208,
+        "latency_s": 0.00012922286987304688
+      },
+      "B": {
+        "fact_recall": 1.0,
+        "doc_recall": 1.0,
+        "evidence_precision": 0.75,
+        "stale_leak": null,
+        "refused_correctly": null,
+        "context_chars": 436,
+        "latency_s": 0.01096200942993164,
+        "paths": 3
+      }
+    },
+    {
+      "id": "X10",
+      "type": "termination",
+      "A": {
+        "fact_recall": 1.0,
+        "doc_recall": 1.0,
+        "evidence_precision": 0.4,
+        "stale_leak": null,
+        "refused_correctly": null,
+        "context_chars": 2064,
+        "latency_s": 0.00011658668518066406
+      },
+      "B": {
+        "fact_recall": 1.0,
+        "doc_recall": 1.0,
+        "evidence_precision": 0.5,
+        "stale_leak": null,
+        "refused_correctly": null,
+        "context_chars": 413,
+        "latency_s": 0.011414289474487305,
+        "paths": 2
+      }
+    },
+    {
+      "id": "X11",
+      "type": "jurisdiction",
+      "A": {
+        "fact_recall": 1.0,
+        "doc_recall": 1.0,
+        "evidence_precision": 0.25,
+        "stale_leak": null,
+        "refused_correctly": null,
+        "context_chars": 1256,
+        "latency_s": 0.0002155303955078125
+      },
+      "B": {
+        "fact_recall": 1.0,
+        "doc_recall": 1.0,
+        "evidence_precision": 0.6,
+        "stale_leak": null,
+        "refused_correctly": null,
+        "context_chars": 405,
+        "latency_s": 0.011059045791625977,
+        "paths": 2
+      }
+    },
+    {
+      "id": "X12",
+      "type": "unanswerable",
+      "A": {
+        "fact_recall": null,
+        "doc_recall": null,
+        "evidence_precision": 1.0,
+        "stale_leak": null,
+        "refused_correctly": 1.0,
+        "context_chars": 0,
+        "latency_s": 0.0001316070556640625
+      },
+      "B": {
+        "fact_recall": null,
+        "doc_recall": null,
+        "evidence_precision": 1.0,
+        "stale_leak": null,
+        "refused_correctly": 1.0,
+        "context_chars": 0,
+        "latency_s": 0.010996818542480469,
+        "paths": 0
+      }
+    }
+  ]
+}

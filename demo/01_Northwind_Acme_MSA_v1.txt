@@ -1,0 +1,30 @@
+MASTER SUPPLY AGREEMENT
+SYNTHETIC DEMONSTRATION DOCUMENT - NOT A REAL CONTRACT
+
+This Master Supply Agreement is made between Northwind Supplies Ltd ("Supplier") and Acme Corp ("Customer"), effective 1 March 2025.
+
+1. Supply of Goods
+1.1 The Supplier shall supply electronic components to the Customer in accordance with each purchase order.
+1.2 The Supplier shall deliver each order within 14 days of the purchase order date.
+
+2. Exclusivity
+2.1 The Customer shall purchase all electronic components exclusively from the Supplier during the term of this Agreement.
+
+3. Payment
+3.1 The Customer shall pay each invoice within 30 days of the invoice date.
+3.2 Late payment incurs interest and a late payment fee of 1.5 percent per month on overdue sums.
+\f
+4. Term and Renewal
+4.1 This Agreement runs for an initial term ending on 1 March 2027 and shall renew automatically for successive twelve-month periods unless either party gives not less than sixty (60) days' written notice before 1 March 2027 or before the end of any renewal period.
+
+5. Late Delivery Penalty
+5.1 If the Supplier delivers late, the Supplier shall pay a penalty of 2 percent of the order value per week of delay.
+
+6. Liability
+6.1 The liability of the Supplier under this Agreement shall not exceed the fees paid in the preceding twelve months.
+
+7. Termination
+7.1 Either party may terminate this Agreement for material breach that remains uncured thirty (30) days after written notice.
+
+8. Governing Law
+8.1 This Agreement is governed by the laws of England and Wales.

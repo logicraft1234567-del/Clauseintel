@@ -1,0 +1,22 @@
+{% extends "public/base.html" %}{% block title %}{{ title }} — CLAUSEINTEL{% endblock %}
+{% block content %}
+<section class="relative overflow-hidden pt-36 pb-20">
+  <div class="pointer-events-none absolute inset-x-0 top-0 h-[520px]" style="background:radial-gradient(900px 420px at 70% 0%, rgba(220,184,101,.16), transparent 70%)"></div>
+  <div class="relative mx-auto max-w-4xl px-6 sm:px-8">
+    <span class="eyebrow">{{ title }}</span>
+    <h1 class="mt-6 text-4xl font-bold leading-[1.1] text-pale sm:text-6xl">{{ headline }}</h1>
+    <div class="hair mt-10"></div>
+    <div class="mt-10 space-y-5 text-lg text-mute">{% for p in body %}<p class="flex gap-4">{% if page != "404" and body|length > 1 %}<span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-glow shadow-[0_0_12px_#ffcf6b]"></span>{% endif %}<span>{{ p }}</span></p>{% endfor %}</div>
+    {% if page == "evaluation" %}
+      <div class="mt-14 space-y-6">
+        {% if not eval %}<div class="glass p-6 text-mute">No evaluation results have been generated yet. Run <code class="text-pale">make eval</code> and this page will show the measured numbers.</div>{% endif %}
+        {% for key, r in eval.items %}
+        <div class="glass p-6"><div class="flex flex-wrap items-center gap-3"><h2 class="text-2xl text-pale">{{ r.suite }}</h2><span class="chip border-white/20 text-mute">{% if r.official_benchmark %}official benchmark{% else %}internal development set{% endif %}</span></div>
+          <p class="mt-3 text-sm text-mute">{% if r.caveat %}{{ r.caveat }}{% else %}{{ r.dataset }}{% endif %}</p><p class="mt-2 text-xs text-mute">{{ r.config.questions }} questions · generated {{ r.generated_at }}</p></div>
+        {% endfor %}
+      </div>
+    {% endif %}
+    <div class="mt-14 flex flex-wrap gap-3"><a href="/register/" class="btn-gold">Get started</a><a href="/" class="btn-line">Back to home</a></div>
+  </div>
+</section>
+{% endblock %}

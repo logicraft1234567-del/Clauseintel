@@ -1,0 +1,388 @@
+{
+  "suite": "cross_contract_heldout2",
+  "official_benchmark": false,
+  "caveat": "SECOND HELD-OUT internal suite (same 5 SYNTHETIC contracts). Written BEFORE the hybrid retrieval change was implemented or run; the first held-out set had been used to diagnose graph-only recall problems, so it is no longer clean. Small, synthetic, developer-authored: indicative only.",
+  "generated_at": "2026-12-14T21:38:05+00:00",
+  "config": {
+    "context_chars": 3000,
+    "top_k": 8,
+    "system_a": "TF-IDF sparse vectors over ~90-word chunks (no graph)",
+    "system_b": "SelfGraph facts in the graph store + typed multi-hop traversal",
+    "graph_store": {
+      "requested": "sqlite",
+      "active": "sqlite",
+      "fallback": false,
+      "reason": "SELFGRAPH_STORE=sqlite (development)",
+      "checked": 0.0,
+      "label": "SelfGraph embedded SQLite (development)"
+    },
+    "llm": "none (retrieval-only evaluation)",
+    "questions": 10
+  },
+  "summary": {
+    "A": {
+      "fact_recall": {
+        "mean": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "n": 8
+      },
+      "doc_recall": {
+        "mean": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "n": 8
+      },
+      "evidence_precision": {
+        "mean": 0.3081,
+        "ci95": [
+          0.1343,
+          0.5024
+        ],
+        "n": 10
+      },
+      "stale_leak": {
+        "mean": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "n": 2
+      },
+      "refused_correctly": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 1
+      },
+      "latency_s": {
+        "mean": 0.0001,
+        "ci95": [
+          0.0001,
+          0.0001
+        ],
+        "n": 10
+      },
+      "answer_correct": {
+        "mean": NaN,
+        "ci95": [
+          NaN,
+          NaN
+        ],
+        "n": 0
+      },
+      "tokens": {
+        "mean": NaN,
+        "ci95": [
+          NaN,
+          NaN
+        ],
+        "n": 0
+      }
+    },
+    "B": {
+      "fact_recall": {
+        "mean": 0.6875,
+        "ci95": [
+          0.375,
+          0.9375
+        ],
+        "n": 8
+      },
+      "doc_recall": {
+        "mean": 0.8125,
+        "ci95": [
+          0.5625,
+          1.0
+        ],
+        "n": 8
+      },
+      "evidence_precision": {
+        "mean": 0.4213,
+        "ci95": [
+          0.2169,
+          0.6415
+        ],
+        "n": 9
+      },
+      "stale_leak": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 2
+      },
+      "refused_correctly": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 1
+      },
+      "latency_s": {
+        "mean": 0.0128,
+        "ci95": [
+          0.0122,
+          0.0134
+        ],
+        "n": 10
+      },
+      "answer_correct": {
+        "mean": NaN,
+        "ci95": [
+          NaN,
+          NaN
+        ],
+        "n": 0
+      },
+      "tokens": {
+        "mean": NaN,
+        "ci95": [
+          NaN,
+          NaN
+        ],
+        "n": 0
+      }
+    }
+  },
+  "per_question": [
+    {
+      "id": "G01",
+      "type": "unilateral_paraphrase",
+      "A": {
+        "fact_recall": 1.0,
+        "doc_recall": 1.0,
+        "evidence_precision": 0.5714285714285714,
+        "stale_leak": null,
+        "refused_correctly": null,
+        "context_chars": 2984,
+        "latency_s": 0.00011205673217773438
+      },
+      "B": {
+        "fact_recall": 0.5,
+        "doc_recall": 0.5,
+        "evidence_precision": 0.5,
+        "stale_leak": null,
+        "refused_correctly": null,
+        "context_chars": 1576,
+        "latency_s": 0.015097856521606445,
+        "paths": 0
+      }
+    },
+    {
+      "id": "G02",
+      "type": "term",
+      "A": {
+        "fact_recall": 1.0,
+        "doc_recall": 1.0,
+        "evidence_precision": 0.2,
+        "stale_leak": null,
+        "refused_correctly": null,
+        "context_chars": 2894,
+        "latency_s": 0.00012254714965820312
+      },
+      "B": {
+        "fact_recall": 1.0,
+        "doc_recall": 1.0,
+        "evidence_precision": 0.75,
+        "stale_leak": null,
+        "refused_correctly": null,
+        "context_chars": 732,
+        "latency_s": 0.012540340423583984,
+        "paths": 12
+      }
+    },
+    {
+      "id": "G03",
+      "type": "penalty",
+      "A": {
+        "fact_recall": 1.0,
+        "doc_recall": 1.0,
+        "evidence_precision": 0.2,
+        "stale_leak": null,
+        "refused_correctly": null,
+        "context_chars": 2652,
+        "latency_s": 0.00012826919555664062
+      },
+      "B": {
+        "fact_recall": 1.0,
+        "doc_recall": 1.0,
+        "evidence_precision": 0.2857142857142857,
+        "stale_leak": null,
+        "refused_correctly": null,
+        "context_chars": 609,
+        "latency_s": 0.011530160903930664,
+        "paths": 8
+      }
+    },
+    {
+      "id": "G04",
+      "type": "temporal_current",
+      "A": {
+        "fact_recall": 1.0,
+        "doc_recall": 1.0,
+        "evidence_precision": 0.2,
+        "stale_leak": 1.0,
+        "refused_correctly": null,
+        "context_chars": 2772,
+        "latency_s": 0.0001690387725830078
+      },
+      "B": {
+        "fact_recall": 0.0,
+        "doc_recall": 1.0,
+        "evidence_precision": 0.375,
+        "stale_leak": 0.0,
+        "refused_correctly": null,
+        "context_chars": 732,
+        "latency_s": 0.012256622314453125,
+        "paths": 14
+      }
+    },
+    {
+      "id": "G05",
+      "type": "conflict_paraphrase",
+      "A": {
+        "fact_recall": 1.0,
+        "doc_recall": 1.0,
+        "evidence_precision": 0.6,
+        "stale_leak": null,
+        "refused_correctly": null,
+        "context_chars": 2728,
+        "latency_s": 0.00012063980102539062
+      },
+      "B": {
+        "fact_recall": 1.0,
+        "doc_recall": 1.0,
+        "evidence_precision": 0.7142857142857143,
+        "stale_leak": null,
+        "refused_correctly": null,
+        "context_chars": 2397,
+        "latency_s": 0.013307571411132812,
+        "paths": 1
+      }
+    },
+    {
+      "id": "G06",
+      "type": "jurisdiction",
+      "A": {
+        "fact_recall": 1.0,
+        "doc_recall": 1.0,
+        "evidence_precision": 0.14285714285714285,
+        "stale_leak": null,
+        "refused_correctly": null,
+        "context_chars": 2652,
+        "latency_s": 0.0001392364501953125
+      },
+      "B": {
+        "fact_recall": 0.0,
+        "doc_recall": 0.0,
+        "evidence_precision": null,
+        "stale_leak": null,
+        "refused_correctly": null,
+        "context_chars": 0,
+        "latency_s": 0.011755943298339844,
+        "paths": 0
+      }
+    },
+    {
+      "id": "G07",
+      "type": "reporting",
+      "A": {
+        "fact_recall": 1.0,
+        "doc_recall": 1.0,
+        "evidence_precision": 1.0,
+        "stale_leak": null,
+        "refused_correctly": null,
+        "context_chars": 322,
+        "latency_s": 0.00011658668518066406
+      },
+      "B": {
+        "fact_recall": 1.0,
+        "doc_recall": 1.0,
+        "evidence_precision": 1.0,
+        "stale_leak": null,
+        "refused_correctly": null,
+        "context_chars": 322,
+        "latency_s": 0.012866735458374023,
+        "paths": 0
+      }
+    },
+    {
+      "id": "G08",
+      "type": "deadline_passed",
+      "A": {
+        "fact_recall": 1.0,
+        "doc_recall": 1.0,
+        "evidence_precision": 0.16666666666666666,
+        "stale_leak": null,
+        "refused_correctly": null,
+        "context_chars": 2964,
+        "latency_s": 0.00010514259338378906
+      },
+      "B": {
+        "fact_recall": 1.0,
+        "doc_recall": 1.0,
+        "evidence_precision": 0.16666666666666666,
+        "stale_leak": null,
+        "refused_correctly": null,
+        "context_chars": 870,
+        "latency_s": 0.011652946472167969,
+        "paths": 9
+      }
+    },
+    {
+      "id": "G09",
+      "type": "liability_stale",
+      "A": {
+        "fact_recall": null,
+        "doc_recall": null,
+        "evidence_precision": 0.0,
+        "stale_leak": 1.0,
+        "refused_correctly": null,
+        "context_chars": 2931,
+        "latency_s": 0.0001659393310546875
+      },
+      "B": {
+        "fact_recall": null,
+        "doc_recall": null,
+        "evidence_precision": 0.0,
+        "stale_leak": 0.0,
+        "refused_correctly": null,
+        "context_chars": 323,
+        "latency_s": 0.013368606567382812,
+        "paths": 2
+      }
+    },
+    {
+      "id": "G10",
+      "type": "unanswerable_known_entity",
+      "A": {
+        "fact_recall": null,
+        "doc_recall": null,
+        "evidence_precision": 0.0,
+        "stale_leak": null,
+        "refused_correctly": 0.0,
+        "context_chars": 2894,
+        "latency_s": 0.00011682510375976562
+      },
+      "B": {
+        "fact_recall": null,
+        "doc_recall": null,
+        "evidence_precision": 0.0,
+        "stale_leak": null,
+        "refused_correctly": 0.0,
+        "context_chars": 725,
+        "latency_s": 0.013143301010131836,
+        "paths": 40
+      }
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{% extends "app/base.html" %}{% load ci %}{% block title %}Dashboard{% endblock %}
+{% block content %}
+{% include "app/_head.html" with eyebrow=ws.name title="Dashboard" sub="Everything below is computed from your workspace's documents. New workspaces start empty." %}
+{% if d.total == 0 %}
+<div class="glass mx-auto max-w-2xl p-10 text-center"><div class="mx-auto mb-5 grid h-14 w-14 place-items-center rounded-full border border-gold/40 text-glow shadow-[0_0_30px_-6px_rgba(255,207,107,.6)]"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="{{ icons.upload }}"/></svg></div>
+  <h2 class="text-2xl text-pale">Create your first graph</h2><p class="mx-auto mt-3 max-w-md text-sm text-mute">Upload contracts, or load five clearly-labelled synthetic demo contracts (including an amended version) to explore every feature.</p>
+  <div class="mt-7 flex flex-wrap justify-center gap-3"><a href="/app/upload/" class="btn-gold">Upload contracts</a>{% if can_write %}<button id="demo-btn" class="btn-line">Load demo contracts</button>{% endif %}</div></div>
+{% else %}
+<div class="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5" id="stats">
+  {% for label, val, tone in stats %}<div class="panel"><p class="text-[10.5px] font-semibold uppercase tracking-[.18em] text-mute">{{ label }}</p><p class="mt-2 font-display text-4xl {% if tone == 'bad' %}text-[#ffb4a3]{% elif tone == 'warn' %}text-[#ffd48a]{% else %}gold-text{% endif %}">{{ val }}</p></div>{% endfor %}
+</div>
+<div class="mt-5 grid gap-5 lg:grid-cols-3">
+  <section class="panel"><h2 class="text-xl text-pale">Findings by severity</h2><div id="donut" class="mt-4 flex items-center gap-6"></div></section>
+  <section class="panel"><h2 class="text-xl text-pale">Findings by category</h2><div id="cats" class="mt-4 space-y-3"></div></section>
+  <section class="panel"><h2 class="text-xl text-pale">Processing activity</h2><div id="spark" class="mt-4"></div><p class="mt-2 text-xs text-mute">Documents processed per day.</p></section>
+</div>
+<div class="mt-5 grid gap-5 lg:grid-cols-[1.3fr_1fr]">
+  <section class="panel"><div class="mb-4 flex items-center justify-between"><h2 class="text-xl text-pale">Upcoming &amp; overdue deadlines</h2><a class="text-xs text-glow hover:underline" href="/app/obligations/">All obligations</a></div>
+    {% for u in d.upcoming %}<a href="/app/contracts/{{ u.document_id }}/?tab=analysis&page={{ u.page }}&hl={{ u.passage|truncatechars:60|urlencode }}" class="flex items-start gap-3 border-t border-white/10 py-3 first:border-0"><span class="mt-1.5 h-2 w-2 shrink-0 rounded-full {% if u.overdue %}bg-bad{% else %}bg-glow{% endif %}"></span><div class="min-w-0 flex-1"><p class="truncate text-sm text-pale">{{ u.kind|capfirst }} · {{ u.doc }}</p><p class="text-xs text-mute">{{ u.calc_note }}</p></div><span class="shrink-0 text-xs {% if u.overdue %}text-[#ffb4a3]{% else %}text-pale{% endif %}">{{ u.due_date|pdate }}{% if u.overdue %} · overdue{% endif %}</span></a>
+    {% empty %}<p class="py-6 text-center text-sm text-mute">No dated obligations found yet.</p>{% endfor %}</section>
+  <section class="panel"><div class="mb-4 flex items-center justify-between"><h2 class="text-xl text-pale">Recent contracts</h2><a class="text-xs text-glow hover:underline" href="/app/contracts/">Library</a></div>
+    {% for r in d.recent %}<a href="/app/contracts/{{ r.id }}/" class="flex items-center gap-3 border-t border-white/10 py-3 first:border-0"><div class="min-w-0 flex-1"><p class="truncate text-sm text-pale">{{ r.title|default:r.name }}</p><p class="text-xs text-mute">{{ r.stage }}</p></div><span class="chip {% if r.status == 'completed' %}border-ok/40 text-ok{% elif r.status == 'failed' %}border-bad/50 text-[#ffb4a3]{% else %}border-gold/50 text-glow{% endif %}">{{ r.status }}</span></a>{% endfor %}
+    <div class="mt-4 flex flex-wrap gap-2"><a href="/app/upload/" class="btn-gold btn-sm">Upload</a><a href="/app/assistant/" class="btn-line btn-sm">Ask a question</a><a href="/app/graph/" class="btn-line btn-sm">Open graph</a></div></section>
+</div>
+<script type="application/json" id="dash-data">{{ dj|safe }}</script>
+{% endif %}
+{% endblock %}
+{% block scripts %}{% load static %}<script src="{% static 'js/dashboard.js' %}"></script>{% if d.processing %}<script>setTimeout(()=>location.reload(),3500)</script>{% endif %}{% endblock %}

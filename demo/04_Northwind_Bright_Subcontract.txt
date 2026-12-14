@@ -1,0 +1,19 @@
+TRANSPORT SUBCONTRACT
+SYNTHETIC DEMONSTRATION DOCUMENT - NOT A REAL CONTRACT
+
+This Transport Subcontract is made between Northwind Supplies Ltd ("Contractor") and Bright Logistics GmbH ("Carrier"), effective 1 April 2025.
+
+1. Services
+1.1 The Carrier shall provide freight services to the Contractor for shipments to Acme Corp.
+
+2. Payment
+2.1 The Contractor shall pay the Carrier within 15 days of the invoice date.
+
+3. Price Changes
+3.1 The Carrier may at any time unilaterally increase its prices on seven days' notice at its sole discretion.
+
+4. Term
+4.1 This Subcontract renews automatically each year unless terminated on not less than sixty (60) days' written notice before 1 April 2027.
+
+5. Reporting
+5.1 The Carrier shall submit a monthly delivery report to the Contractor.

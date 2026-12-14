@@ -1,0 +1,15 @@
+{
+  "name": "clauseintel",
+  "private": true,
+  "scripts": {
+    "build:css": "tailwindcss -c tailwind.config.js -i core/static/css/input.css -o core/static/css/app.css --minify",
+    "watch:css": "tailwindcss -c tailwind.config.js -i core/static/css/input.css -o core/static/css/app.css --watch",
+    "vendor": "node scripts/vendor.mjs"
+  },
+  "devDependencies": {
+    "@fontsource-variable/inter": "^5.1.0",
+    "@fontsource-variable/playfair-display": "^5.1.0",
+    "gsap": "^3.12.5",
+    "tailwindcss": "^3.4.13"
+  }
+}

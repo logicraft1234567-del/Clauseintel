@@ -1,0 +1,12 @@
+{% extends "app/base.html" %}{% load ci %}{% block title %}Evaluation{% endblock %}
+{% block content %}
+{% include "app/_head.html" with eyebrow="Workspace" title="Evaluation centre" sub="System A is vector RAG; System B is CLAUSEINTEL. Same documents, LLM, prompt and context budget. Every number is read from evaluation/results." %}
+<div class="mb-6 rounded-xl border border-warn/30 bg-warn/10 p-4 text-sm text-[#ffd48a]">Internal suites are small, synthetic, and were used during development, so they are <b>not</b> evidence of general performance. The official ContractNLI test split is the benchmark of record; its card below appears only after <code>make eval-nli</code> has been run.</div>
+{% for key, r in ev.items %}<section class="panel mb-6"><div class="flex flex-wrap items-center gap-3"><h2 class="text-2xl text-pale">{{ r.suite }}</h2><span class="chip {% if r.official_benchmark %}border-ok/40 text-ok{% else %}border-white/20 text-mute{% endif %}">{% if r.official_benchmark %}official benchmark{% else %}internal dev set{% endif %}</span></div>
+<p class="mt-2 text-sm text-mute">{% if r.caveat %}{{ r.caveat }}{% else %}{{ r.dataset }}{% endif %}</p><p class="mt-1 text-xs text-mute">{{ r.config.questions }} questions · generated {{ r.generated_at }} · graph store: {{ r.config.graph_store.label|default:"n/a" }} · LLM: {% if r.config.llm.model %}{{ r.config.llm.model }}{% else %}none (retrieval-only){% endif %}</p>
+<div class="mt-4 overflow-x-auto"><table class="tbl"><thead><tr><th class="th">Metric</th><th class="th">A · vector RAG</th><th class="th">B · CLAUSEINTEL</th></tr></thead><tbody>{% for m in r.rows %}<tr><td class="td">{{ m.name }}</td><td class="td">{{ m.a }}</td><td class="td text-pale">{{ m.b }}</td></tr>{% endfor %}</tbody></table></div></section>
+{% empty %}<div class="glass p-12 text-center"><h2 class="text-2xl text-pale">No evaluation has been run</h2><p class="mt-2 text-sm text-mute">Run <code class="text-pale">make eval</code> in the project folder. Results will appear here.</p></div>{% endfor %}
+<section class="panel"><h2 class="text-xl text-pale">Reproduce</h2><pre class="mt-3 overflow-x-auto rounded-xl bg-black/40 p-4 text-xs text-pale">make eval         # internal suites + ContractNLI sample (needs LLM key + dataset)
+make eval-nli     # ContractNLI test split only
+make eval-full    # all 123 test documents</pre></section>
+{% endblock %}

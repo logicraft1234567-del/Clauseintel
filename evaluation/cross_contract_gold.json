@@ -1,0 +1,17 @@
+{
+  "_about": "Internal cross-contract + temporal suite over the 5 SYNTHETIC demo contracts in demo. Gold facts/documents were written BEFORE any system was run. This is NOT an official benchmark; the extractor was developed on the same documents, so results are optimistic and must not be read as general performance.",
+  "questions": [
+    {"id": "X01", "type": "entity_tracing", "q": "Which agreements are connected to Bright Logistics GmbH?", "gold_docs": ["02_Acme", "04_Northwind"], "gold_facts": ["Bright Logistics GmbH"], "forbidden": []},
+    {"id": "X02", "type": "obligation_tracing", "q": "What payment obligations are connected to Northwind Supplies Ltd?", "gold_docs": ["04_Northwind", "05_Northwind"], "gold_facts": ["within 15 days of the invoice date", "within 45 days of the invoice date"], "forbidden": ["within 30 days of the invoice date"]},
+    {"id": "X03", "type": "penalty_tracing", "q": "What penalties are connected to Bright Logistics GmbH?", "gold_docs": ["02_Acme"], "gold_facts": ["3 percent of the shipment fee per day of delay"], "forbidden": []},
+    {"id": "X04", "type": "deadline", "q": "Which contracts have approaching renewal windows?", "gold_docs": ["02_Acme", "04_Northwind", "05_Northwind"], "gold_facts": ["ninety (90) days' written notice before 31 January 2027", "sixty (60) days' written notice before 1 April 2027", "ninety (90) days' written notice before 1 March 2027"], "forbidden": ["sixty (60) days' written notice before 1 March 2027"]},
+    {"id": "X05", "type": "conflict", "q": "Which obligations of Acme Corp may conflict across agreements for electronic components?", "gold_docs": ["05_Northwind", "03_Acme_Orion"], "gold_facts": ["exclusively from the Supplier", "electronic components and sensors"], "forbidden": []},
+    {"id": "X06", "type": "temporal_current", "q": "What is the current late delivery penalty between Northwind Supplies Ltd and Acme Corp?", "gold_docs": ["05_Northwind"], "gold_facts": ["5 percent of the order value per week"], "forbidden": ["2 percent of the order value per week"]},
+    {"id": "X07", "type": "temporal_asof", "q": "What late delivery penalty applied to Northwind Supplies Ltd before the amendment?", "as_of": "2026-06-01", "gold_docs": ["01_Northwind"], "gold_facts": ["2 percent of the order value per week"], "forbidden": ["5 percent of the order value per week"]},
+    {"id": "X08", "type": "same_service", "q": "Which contracts cover freight services?", "gold_docs": ["02_Acme", "04_Northwind"], "gold_facts": ["freight"], "forbidden": []},
+    {"id": "X09", "type": "unilateral_change", "q": "Which suppliers have unilateral price change rights?", "gold_docs": ["04_Northwind", "05_Northwind"], "gold_facts": ["unilaterally increase its prices", "amend its prices and charges in its sole discretion"], "forbidden": []},
+    {"id": "X10", "type": "termination", "q": "What termination rights are connected to Orion Parts Inc?", "gold_docs": ["03_Acme_Orion"], "gold_facts": ["terminate this Agreement at any time without cause"], "forbidden": []},
+    {"id": "X11", "type": "jurisdiction", "q": "Which contracts are governed by the laws of England and Wales?", "gold_docs": ["05_Northwind"], "gold_facts": ["England and Wales"], "forbidden": []},
+    {"id": "X12", "type": "unanswerable", "q": "Who is the CEO of Contoso Holdings?", "gold_docs": [], "gold_facts": [], "forbidden": [], "expect_refusal": true}
+  ]
+}

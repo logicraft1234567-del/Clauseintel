@@ -1,0 +1,147 @@
+{% extends "public/base.html" %}{% load static ci %}
+{% block bodyclass %}overflow-x-hidden{% endblock %}
+{% block content %}
+<!-- Opening sequence: your supplied footage (gold burst resolving into the brand mark). Plays once per session; skippable; skipped for reduced motion. -->
+<div id="intro" class="fixed inset-0 z-[100] bg-black" hidden>
+  <video id="intro-video" class="h-full w-full object-cover" muted playsinline preload="auto" aria-hidden="true"><source src="{% static 'img/intro.mp4' %}" type="video/mp4"></video>
+  <div class="pointer-events-none absolute inset-0" style="background:radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,.65))"></div>
+  <button id="intro-skip" class="absolute bottom-6 right-6 rounded-full border border-white/25 bg-black/40 px-5 py-2 text-xs uppercase tracking-[.2em] text-pale backdrop-blur safe-bottom">Skip intro</button>
+</div>
+
+<!-- HERO -->
+<section id="hero" class="relative isolate min-h-[100svh] overflow-hidden">
+  <div class="absolute inset-0 -z-10" style="background:radial-gradient(900px 520px at 72% 38%, rgba(220,184,101,.10), transparent 70%), linear-gradient(180deg,#060504 0%,#090705 60%,#060504 100%)"></div>
+  <canvas id="wave" class="absolute inset-x-0 bottom-0 -z-10 h-[62%] w-full" aria-hidden="true"></canvas>
+  <div class="mx-auto grid max-w-[1280px] items-center gap-12 px-5 pb-24 pt-[120px] sm:px-8 lg:min-h-[100svh] lg:grid-cols-[1.1fr_1fr] lg:gap-10 lg:pt-[88px]">
+    <div>
+      <span class="eyebrow" data-hero>Enterprise AI contract intelligence</span>
+      <h1 class="mt-7 text-[2.5rem] font-bold leading-[1.08] text-[#f4ecda] sm:text-[3.4rem] lg:text-[3.35rem] xl:text-[3.6rem]" data-hero-title><span class="block overflow-hidden"><span class="block">Uncover the</span></span><span class="block overflow-hidden"><span class="block">Architecture of Every</span></span><span class="block overflow-hidden"><span class="block">Agreement.</span></span></h1>
+      <p class="mt-7 max-w-[34rem] text-[15px] leading-7 text-mute sm:text-base" data-hero>CLAUSEINTEL maps the clauses, obligations, organisations and risks hidden across your contracts into one connected graph, and traces every answer to the exact passage it came from.</p>
+      <div class="mt-9 flex flex-wrap gap-3.5" data-hero><a href="/register/" class="btn-gold">Request a demo workspace</a><a href="#graph" class="btn-dark">Explore the graph</a></div>
+      <p class="mt-6 text-xs text-mute/80" data-hero>Assists professional review · not legal advice</p>
+    </div>
+    <div class="relative" data-hero-card>
+      <div class="glass relative p-4 sm:p-5">
+        <div class="mb-3 flex items-center justify-between text-[10.5px] font-semibold uppercase tracking-[.2em] text-pale/80"><span>Contract knowledge graph</span><span class="text-gold">v1.0</span></div>
+        <div class="grid items-stretch gap-3 sm:grid-cols-[1.55fr_1fr]">
+          <div class="relative aspect-square min-h-[240px] overflow-hidden rounded-xl bg-black/30 sm:aspect-auto sm:min-h-[340px]"><canvas id="globe" data-land="{% static 'js/globe-land.json' %}" class="absolute inset-0 h-full w-full" role="img" aria-label="Illustration: a rotating globe of connected contracts"></canvas></div>
+          <div class="hidden rounded-xl border border-white/10 bg-black/25 p-3.5 text-[11px] sm:block">
+            <p class="mb-3 uppercase tracking-[.18em] text-mute">Graph schema</p>
+            {% for t,w in schema %}<div class="mb-3"><div class="mb-1 flex justify-between text-pale/90"><span>{{ t }}</span></div><div class="h-1 rounded-full bg-white/10"><div class="h-1 rounded-full bg-gradient-to-r from-gold to-glow" style="width:{{ w }}%"></div></div></div>{% endfor %}
+            <p class="mt-4 text-[10px] leading-4 text-mute/80">Entity and relationship types extracted by SelfGraph and stored in HydraDB. Bars are illustrative.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#060504] to-transparent"></div>
+</section>
+
+<!-- AI-POWERED CONTRACT ANALYSIS -->
+<section id="graph" class="relative py-24 sm:py-32">
+  <div class="mx-auto max-w-[1280px] px-5 sm:px-8">
+    <h2 class="h-caps max-w-xl text-3xl sm:text-5xl" data-reveal>AI-powered<br>contract analysis</h2>
+    <p class="mt-5 max-w-xl text-mute" data-reveal>Documents become a graph. The same organisation in five contracts is one node, and each relationship keeps its quote, page and document.</p>
+    <div class="mt-12 grid gap-5 lg:grid-cols-[1.35fr_1fr]">
+      <div class="glass relative overflow-hidden p-4 sm:p-6" data-reveal>
+        <svg viewBox="0 0 760 360" class="w-full" role="img" aria-label="Illustration of the processing flow: contract, extraction, graph, risk, answer">
+          <defs><filter id="g1"><feGaussianBlur stdDeviation="3.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><linearGradient id="tile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#fff" stop-opacity=".03"/></linearGradient></defs>
+          <g fill="none" stroke="#ffcf6b" stroke-width="1.6" filter="url(#g1)" opacity=".95">
+            <path class="draw" d="M150 180 C 220 180, 220 90, 290 90"/><path class="draw" d="M150 180 C 220 180, 220 270, 290 270"/><path class="draw" d="M150 180 L 290 180"/>
+            <path class="draw" d="M410 90 C 480 90, 480 150, 540 160"/><path class="draw" d="M410 180 L 540 180"/><path class="draw" d="M410 270 C 480 270, 480 210, 540 200"/>
+            <path class="draw" d="M640 180 L 690 180" /></g>
+          <g class="flow" fill="none" stroke="#fff3cf" stroke-width="1.2" opacity=".8"><path d="M150 180 C 220 180, 220 90, 290 90"/><path d="M150 180 L 290 180"/><path d="M410 180 L 540 180"/><path d="M410 270 C 480 270, 480 210, 540 200"/></g>
+          {% for x,y,w,t,s in flow %}<g transform="translate({{ x }} {{ y }})"><rect width="{{ w }}" height="56" rx="12" fill="url(#tile)" stroke="rgba(236,220,184,.35)"/><circle cx="16" cy="28" r="4" fill="#ffcf6b" class="pulse-g"/><text x="30" y="25" fill="#ecdcb8" font-size="12.5" font-weight="600">{{ t }}</text><text x="30" y="42" fill="#a79c86" font-size="10.5">{{ s }}</text></g>{% endfor %}
+        </svg>
+        <p class="mt-2 text-[11px] text-mute/80">Illustrative interface preview</p>
+      </div>
+      <div class="grid grid-cols-2 gap-4" data-reveal-group>
+        <div class="glass p-4"><p class="text-[10px] uppercase tracking-[.18em] text-mute">Evidence</p><svg viewBox="0 0 200 90" class="mt-3 w-full"><path d="M0 70 C 30 60, 40 30, 70 38 S 120 70, 150 36 S 185 20, 200 28 L200 90 L0 90Z" fill="rgba(255,207,107,.18)"/><path class="draw" d="M0 70 C 30 60, 40 30, 70 38 S 120 70, 150 36 S 185 20, 200 28" fill="none" stroke="#ffcf6b" stroke-width="1.6"/></svg></div>
+        <div class="glass p-4"><p class="text-[10px] uppercase tracking-[.18em] text-mute">Relationships</p><svg viewBox="0 0 200 90" class="mt-3 w-full"><path d="M0 60 C 30 20, 60 80, 100 40 S 170 60, 200 20 L200 90 L0 90Z" fill="rgba(236,220,184,.14)"/><path class="draw" d="M0 60 C 30 20, 60 80, 100 40 S 170 60, 200 20" fill="none" stroke="#ecdcb8" stroke-width="1.5"/></svg></div>
+        <div class="glass p-4"><p class="text-[10px] uppercase tracking-[.18em] text-mute">Severity levels</p><div class="mt-3 flex h-[70px] items-end gap-1.5">{% for h in "30 52 74 46 62 38 80 56 70"|make_list_nums %}<span class="grow rounded-sm bg-gradient-to-t from-gold/30 to-glow" style="height:{{ h }}%"></span>{% endfor %}</div></div>
+        <div class="glass p-4"><p class="text-[10px] uppercase tracking-[.18em] text-mute">Rule coverage</p><ul class="mt-3 space-y-2 text-[11px] text-pale/90">{% for r in rules %}<li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-glow"></span>{{ r }}</li>{% endfor %}</ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KEY PERFORMANCE METRICS (measured, from evaluation/results) -->
+<section class="relative overflow-hidden py-24 sm:py-32">
+  <div class="pointer-events-none absolute inset-0" style="background:radial-gradient(700px 400px at 78% 55%, rgba(220,184,101,.12), transparent 70%)"></div>
+  <div class="relative mx-auto grid max-w-[1280px] items-center gap-12 px-5 sm:px-8 lg:grid-cols-[1fr_1.15fr]">
+    <div>
+      <h2 class="h-caps text-3xl sm:text-5xl" data-reveal>Key performance<br>metrics</h2>
+      <p class="mt-5 max-w-lg text-mute" data-reveal>Every number below is read from files written by <code class="text-pale">make eval</code>. System A is vector retrieval; System B is CLAUSEINTEL (graph traversal plus text retrieval over current documents). Same documents, same context budget.</p>
+      <p class="mt-4 max-w-lg rounded-xl border border-warn/30 bg-warn/10 p-3 text-xs leading-5 text-[#ffd48a]" data-reveal>Internal development sets (small, synthetic, tuned during development). Not the official benchmark. The ContractNLI test split is run separately and appears on the Evaluation page once it has been run.</p>
+      <a href="/evaluation/" class="btn-line mt-8" data-reveal>See the methodology</a>
+    </div>
+    <div class="glass p-5 sm:p-7" data-reveal>
+      {% if metrics %}
+      <p class="mb-5 text-[10.5px] font-semibold uppercase tracking-[.2em] text-pale/80">{{ metrics_title }} · {{ metrics_n }} questions</p>
+      <div class="grid gap-6 sm:grid-cols-2">{% for m in metrics %}
+        <div><p class="text-sm text-pale">{{ m.label }}</p><p class="text-[11px] text-mute">{{ m.hint }}</p>
+          <div class="mt-3 space-y-2"><div><div class="flex justify-between text-[11px] text-mute"><span>A · vector</span><span>{{ m.a }}</span></div><div class="mt-1 h-2 rounded-full bg-white/10"><div class="bar h-2 rounded-full bg-white/35" data-w="{{ m.a_pct }}" style="width:0"></div></div></div>
+          <div><div class="flex justify-between text-[11px] text-pale"><span>B · CLAUSEINTEL</span><span class="gold-text font-semibold">{{ m.b }}</span></div><div class="mt-1 h-2 rounded-full bg-white/10"><div class="bar h-2 rounded-full bg-gradient-to-r from-gold to-glow shadow-[0_0_14px_rgba(255,207,107,.6)]" data-w="{{ m.b_pct }}" style="width:0"></div></div></div></div></div>{% endfor %}</div>
+      {% else %}<p class="text-mute">No results yet. Run <code class="text-pale">make eval</code>.</p>{% endif %}
+    </div>
+  </div>
+</section>
+
+<!-- ENTERPRISE WORKFLOW & RISK ASSESSMENT -->
+<section class="relative py-24 sm:py-32">
+  <div class="mx-auto grid max-w-[1280px] items-center gap-12 px-5 sm:px-8 lg:grid-cols-[1fr_1.2fr]">
+    <div>
+      <h2 class="h-caps text-3xl sm:text-5xl" data-reveal>Enterprise workflow<br>&amp; risk assessment</h2>
+      <p class="mt-5 max-w-lg text-mute" data-reveal>Follow an obligation from the clause that creates it, to the payment it triggers, the penalty attached, and the deadline that governs it, across every agreement with the same counterparty.</p>
+      <a href="/how-it-works/" class="btn-line mt-8" data-reveal>Learn more</a>
+    </div>
+    <div class="glass relative overflow-hidden p-3" data-reveal>
+      <svg viewBox="0 0 760 420" class="w-full" role="img" aria-label="Illustration: connected contract entities">
+        <defs><filter id="g2"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          <linearGradient id="slab" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a2d1a"/><stop offset="1" stop-color="#14100a"/></linearGradient><radialGradient id="floor"><stop offset="0" stop-color="#ffcf6b" stop-opacity=".16"/><stop offset="1" stop-color="#ffcf6b" stop-opacity="0"/></radialGradient></defs>
+        <ellipse cx="380" cy="250" rx="340" ry="150" fill="url(#floor)"/>
+        <g fill="none" stroke="#ffcf6b" stroke-width="2" filter="url(#g2)"><path class="draw" d="M380 215 C 300 230, 230 200, 170 170"/><path class="draw" d="M380 215 C 450 240, 540 220, 610 180"/><path class="draw" d="M380 215 C 360 270, 300 300, 230 320"/><path class="draw" d="M380 215 C 430 280, 520 300, 600 310"/><path class="draw" d="M380 215 L 380 110"/></g>
+        <g class="flow" fill="none" stroke="#fff3cf" stroke-width="1.2" opacity=".85"><path d="M380 215 C 300 230, 230 200, 170 170"/><path d="M380 215 C 450 240, 540 220, 610 180"/><path d="M380 215 C 360 270, 300 300, 230 320"/><path d="M380 215 C 430 280, 520 300, 600 310"/></g>
+        {% for x,y,label,hot in iso %}
+        <g transform="translate({{ x }} {{ y }})"><polygon points="0,-26 58,0 0,26 -58,0" fill="url(#slab)" stroke="{% if hot %}#ffcf6b{% else %}rgba(236,220,184,.4){% endif %}" stroke-width="1.3"/><polygon points="-58,0 0,26 0,40 -58,14" fill="#0e0b07" stroke="rgba(236,220,184,.18)"/><polygon points="58,0 0,26 0,40 58,14" fill="#17120b" stroke="rgba(236,220,184,.18)"/>
+          {% if hot %}<ellipse cx="0" cy="0" rx="24" ry="12" fill="#ffcf6b" opacity=".55" class="pulse-g"/>{% endif %}
+          <g transform="translate(0 -52)"><rect x="-52" y="-15" width="104" height="30" rx="8" fill="rgba(20,16,10,.9)" stroke="rgba(236,220,184,.35)"/><text text-anchor="middle" y="4" fill="#ecdcb8" font-size="11.5" font-weight="600">{{ label }}</text></g></g>{% endfor %}
+      </svg>
+      <p class="px-3 pb-2 text-[11px] text-mute/80">Illustrative: entity types in the CLAUSEINTEL graph</p>
+    </div>
+  </div>
+</section>
+
+<!-- INTELLIGENT INSIGHTS & COMPLIANCE -->
+<section class="relative overflow-hidden py-24 sm:py-32">
+  <div class="mx-auto grid max-w-[1280px] items-center gap-12 px-5 sm:px-8 lg:grid-cols-[1fr_1fr]">
+    <div>
+      <h2 class="h-caps text-3xl sm:text-5xl" data-reveal>Intelligent insights<br>&amp; compliance</h2>
+      <div class="mt-9 grid gap-4 sm:grid-cols-2" data-reveal-group>
+        <div class="glass p-5"><p class="text-[10px] uppercase tracking-[.18em] text-mute">Risk severity method</p><div class="mt-4 flex gap-1.5">{% for l,c in sev %}<div class="grow"><div class="h-1.5 rounded-full" style="background:{{ c }}"></div><p class="mt-1.5 text-[9.5px] uppercase tracking-wider text-mute">{{ l }}</p></div>{% endfor %}</div><p class="mt-4 text-xs text-mute">Additive score: base + documented modifiers. Shown with every finding.</p></div>
+        <div class="glass flex items-center gap-4 p-5"><svg viewBox="0 0 80 80" class="h-[84px] w-[84px] shrink-0"><circle cx="40" cy="40" r="32" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="7"/><circle class="ring" cx="40" cy="40" r="32" fill="none" stroke="#ffcf6b" stroke-width="7" stroke-linecap="round" stroke-dasharray="201" stroke-dashoffset="201" transform="rotate(-90 40 40)" style="filter:drop-shadow(0 0 6px #ffcf6b)"/><text x="40" y="45" text-anchor="middle" fill="#ecdcb8" font-size="22" font-family="Playfair Display Variable">✓</text></svg><div><p class="text-sm text-pale">Source-cited</p><p class="mt-1 text-xs text-mute">Findings and answers carry document, page and quote. Absence checks are labelled as such.</p></div></div>
+        <div class="glass p-5 sm:col-span-2"><p class="text-[10px] uppercase tracking-[.18em] text-mute">Deadline monitoring</p><div class="mt-4 space-y-2.5">{% for t,d in watch %}<div class="flex items-center gap-3 text-xs"><span class="h-2 w-2 rounded-full bg-glow shadow-[0_0_10px_#ffcf6b]"></span><span class="text-pale">{{ t }}</span><span class="ml-auto text-mute">{{ d }}</span></div>{% endfor %}</div><p class="mt-3 text-[11px] text-mute/80">Calculated dates always show the clause and arithmetic behind them.</p></div>
+      </div>
+    </div>
+    <div class="relative mx-auto aspect-square w-full max-w-[520px]" data-reveal>
+      <svg viewBox="0 0 520 520" class="absolute inset-0 h-full w-full" aria-hidden="true"><defs><filter id="g3"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><radialGradient id="halo"><stop offset="0" stop-color="#ffcf6b" stop-opacity=".28"/><stop offset="1" stop-color="#ffcf6b" stop-opacity="0"/></radialGradient></defs>
+        <ellipse cx="260" cy="400" rx="250" ry="90" fill="url(#halo)"/>
+        <g fill="none" filter="url(#g3)" transform="translate(260 400)"><ellipse rx="230" ry="62" stroke="#ffcf6b" stroke-opacity=".55" stroke-width="1.4" stroke-dasharray="3 9" class="flow"/><ellipse rx="190" ry="50" stroke="#ecdcb8" stroke-opacity=".5" stroke-width="1.2"/><ellipse rx="150" ry="38" stroke="#ffcf6b" stroke-opacity=".9" stroke-width="1.8"/><ellipse rx="108" ry="27" stroke="#ecdcb8" stroke-opacity=".6" stroke-width="1"/></g>
+        <g stroke="#ffcf6b" stroke-opacity=".7" stroke-width="1">{% for x in beams %}<line x1="{{ x }}" y1="{{ x|add:40 }}" x2="{{ x }}" y2="395"/><circle cx="{{ x }}" cy="{{ x|add:40 }}" r="3" fill="#ffcf6b"/>{% endfor %}</g></svg>
+      <div class="floaty absolute left-1/2 top-[8%] w-[46%] -translate-x-1/2" style="perspective:900px"><div class="relative aspect-[3/4] rounded-xl border border-pale/40 p-[8%]" style="transform:rotateX(14deg) rotateY(-26deg) rotateZ(4deg);background:linear-gradient(150deg,rgba(236,220,184,.38),rgba(236,220,184,.08));box-shadow:0 0 60px -6px rgba(255,207,107,.55), inset 0 1px 0 rgba(255,255,255,.4);backdrop-filter:blur(6px)">
+        <div class="space-y-[7%]">{% for w in "90 70 82 60 88 66 74 50"|make_list_nums %}<div class="h-[3px] rounded bg-pale/55" style="width:{{ w }}%"></div>{% endfor %}</div><div class="absolute bottom-[8%] left-[8%] right-[8%] h-[16%] rounded-md border border-pale/40 bg-black/20"></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="relative overflow-hidden py-28 text-center sm:py-40">
+  <canvas id="wave2" class="absolute inset-x-0 bottom-0 h-[70%] w-full opacity-70" aria-hidden="true"></canvas>
+  <div class="relative mx-auto max-w-3xl px-6">
+    <h2 class="h-caps text-3xl sm:text-5xl" data-reveal>Ready to transform<br>your contracts?</h2>
+    <p class="mx-auto mt-5 max-w-md text-mute" data-reveal>Open a private workspace, load the synthetic demo contracts, and ask your first cross-contract question.</p>
+    <a href="/register/" class="btn-line mt-9 px-9" data-reveal>Get started today</a>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{% static 'vendor/gsap.min.js' %}"></script><script src="{% static 'vendor/ScrollTrigger.min.js' %}"></script><script src="{% static 'js/landing.js' %}"></script>{% endblock %}
